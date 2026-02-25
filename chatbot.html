@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CHATBOT</title>
+    <link rel="stylesheet" href="stilo.css">
+</head>
+<body>
+
+    <video autoplay loop muted id="video-fundo">
+        <source src="pixverse_mp4_media_web_ori_f7e4c01c-d123-4a4c-ae7c-b0a7ade0b3f5_seed1284215681.mp4" type="video/mp4">
+    </video>
+
+    <div class="chatbot-widget" id="chatbot-widget">
+        <button id="chatbot-toggle" class="chatbot-toggle" aria-label="Abrir chat">
+           <img src="Whisk_ac2e96dc83c48c486ad4a5e1f008c1c7dr.jpeg">
+        </button>
+
+        <div class="chatbot-window" id="chatbot-window">
+            <header class="chatbot-header">
+                <div class="chatbot-header-info">
+                    <div class="chatbot-avatar">🐾</div>
+                    <div>
+                        <div class="chatbot-title">PetCuidado & Vida</div>
+                        <div class="chatbot-subtitle">Assistente</div>
+                    </div>
+                </div>
+                <button class="chatbot-close" id="chatbot-close" aria-label="fechar-chat">✕</button>
+            </header>
+
+            <div class="chatbot-messages" id="chatbot-messages"></div>
+            
+            <form class="chatbot-form" id="chatbot-form">
+                <input type="text" id="chatbot-input" class="chatbot-input" 
+                       placeholder="Digite uma pergunta" autocomplete="off" required>
+                <button type="submit" class="chatbot-sen-btn">➤</button>
+            </form>
+        </div>
+    </div>
+
+    <div vw class="enabled">
+        <div vw-access-button class="active"></div>  
+        <div vw-plugin-wrapper>
+            <div class="vw-plugin-top-wrapper"></div>
+        </div>
+    </div>
+
+    <a href="dashboard.html">DASHBOARD</a>
+    
+    <script src="script.js"></script>
+</body>
+</html>

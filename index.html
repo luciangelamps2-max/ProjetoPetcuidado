@@ -1,0 +1,740 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Petcuidado & Vida - Proteção, confiança e segurança para seus pets">
+    <meta name="theme-color" content="#0D9488">
+    <title>Petcuidado & Vida - Cuidado Profissional para Seus Pets</title>
+    <link rel="stylesheet" href="stilo.css">
+    
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@600;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+    
+    <style>
+        :root {
+            --teal-primary: #0D9488;
+            --blue-primary: #0EA5E9;
+            --green-accent: #86EFAC;
+            --white-pure: #FFFFFF;
+            --dark-bg: #0F172A;
+            --light-text: #F8FAFC;
+            --font-display: 'Poppins', sans-serif;
+            --font-body: 'Inter', sans-serif;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: var(--font-body);
+            background: linear-gradient(135deg, #0f172a 0%, #1a3a3a 50%, #0f172a 100%);
+            color: #f8fafc;
+            overflow-x: hidden;
+        }
+
+        h1, h2, h3, h4, h5, h6 {
+            font-family: var(--font-display);
+            letter-spacing: -0.02em;
+        }
+
+        /* Animations */
+        @keyframes fadeInDown {
+            from {
+                opacity: 0;
+                transform: translateY(-30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes scaleIn {
+            from {
+                opacity: 0;
+                transform: scale(0.8);
+            }
+            to {
+                opacity: 1;
+                transform: scale(1);
+            }
+        }
+
+        @keyframes slideInLeft {
+            from {
+                opacity: 0;
+                transform: translateX(-60px);
+            }
+            to {
+                opacity: 1;
+                transform: translateX(0);
+            }
+        }
+
+        @keyframes slideInRight {
+            from {
+                opacity: 0;
+                transform: translateX(60px);
+            }
+            to {
+                opacity: 1;
+                transform: translateX(0);
+            }
+        }
+
+        @keyframes glow {
+            0%, 100% {
+                box-shadow: 0 0 20px rgba(13, 148, 136, 0.3);
+            }
+            50% {
+                box-shadow: 0 0 40px rgba(14, 165, 233, 0.5);
+            }
+        }
+
+        @keyframes pulseGlow {
+            0%, 100% {
+                opacity: 0.6;
+            }
+            50% {
+                opacity: 1;
+            }
+        }
+
+        .animate-fade-in-down {
+            animation: fadeInDown 0.8s ease-out forwards;
+        }
+
+        .animate-fade-in-up {
+            animation: fadeInUp 0.8s ease-out forwards;
+        }
+
+        .animate-scale-in {
+            animation: scaleIn 0.8s ease-out forwards;
+        }
+
+        .animate-slide-in-left {
+            animation: slideInLeft 0.8s ease-out forwards;
+        }
+
+        .animate-slide-in-right {
+            animation: slideInRight 0.8s ease-out forwards;
+        }
+
+        .animate-glow {
+            animation: glow 3s ease-in-out infinite;
+        }
+
+        .animate-pulse-glow {
+            animation: pulseGlow 2s ease-in-out infinite;
+        }
+
+        /* Intro Section */
+        .intro-container {
+            position: fixed;
+            inset: 0;
+            background: #000;
+            z-index: 50;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: opacity 0.5s ease-out, visibility 0.5s ease-out;
+        }
+
+        .intro-container.hidden {
+            opacity: 0;
+            visibility: hidden;
+        }
+
+        .intro-background {
+            position: absolute;
+            inset: 0;
+            opacity: 0.2;
+            overflow: hidden;
+        }
+
+        .intro-background img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .intro-content {
+            position: relative;
+            z-index: 10;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            gap: 2rem;
+            text-align: center;
+        }
+
+        .logo-container {
+            position: relative;
+            width: 200px;
+            height: 200px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .logo-glow {
+            position: absolute;
+            inset: 0;
+            background: radial-gradient(circle, rgba(13, 148, 136, 0.3) 0%, rgba(14, 165, 233, 0.3) 100%);
+            border-radius: 50%;
+            filter: blur(3rem);
+            animation: pulseGlow 2s ease-in-out infinite;
+        }
+
+        .logo-image {
+            position: relative;
+            width: 160px;
+            height: 160px;
+            object-fit: contain;
+            filter: drop-shadow(0 25px 50px rgba(0, 0, 0, 0.5));
+        }
+
+        .intro-title {
+            font-size: clamp(2.5rem, 8vw, 3.5rem);
+            font-weight: 700;
+            color: #fff;
+            margin: 0;
+        }
+
+        .intro-subtitle {
+            font-size: clamp(2rem, 6vw, 3rem);
+            font-weight: 700;
+            background: linear-gradient(135deg, #4dd0e1 0%, #0ea5e9 50%, #86efac 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            margin: 0;
+        }
+
+        .intro-tagline {
+            font-size: 1.125rem;
+            color: #d1d5db;
+            max-width: 28rem;
+            line-height: 1.6;
+        }
+
+        .values-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(120px, 1fr));
+            gap: 1rem;
+            margin-top: 2rem;
+            max-width: 500px;
+        }
+
+        .value-card {
+            padding: 1rem;
+            border-radius: 0.5rem;
+            background: rgba(255, 255, 255, 0.05);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 0.5rem;
+            transition: all 0.3s ease;
+        }
+
+        .value-card:hover {
+            border-color: rgba(13, 148, 136, 0.5);
+            background: rgba(255, 255, 255, 0.1);
+        }
+
+        .value-icon {
+            font-size: 1.875rem;
+        }
+
+        .value-label {
+            font-size: 0.875rem;
+            color: #d1d5db;
+        }
+
+        .skip-button {
+            margin-top: 2rem;
+            padding: 0.5rem 1.5rem;
+            font-size: 0.875rem;
+            color: #9ca3af;
+            background: transparent;
+            border: none;
+            cursor: pointer;
+            text-decoration: underline;
+            transition: color 0.3s ease;
+            font-family: var(--font-body);
+        }
+
+        .skip-button:hover {
+            color: #fff;
+        }
+
+        /* Main Content */
+        .main-content {
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+        }
+
+        /* Hero Section */
+        .hero-section {
+            position: relative;
+            flex: 1;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 5rem 1rem;
+            overflow: hidden;
+        }
+
+        .hero-background {
+            position: absolute;
+            inset: 0;
+            z-index: 0;
+        }
+
+        .hero-background img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .hero-overlay {
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(to right, rgba(0, 0, 0, 0.6), rgba(0, 0, 0, 0.4), transparent);
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 10;
+            max-width: 50rem;
+            color: #fff;
+            display: flex;
+            flex-direction: column;
+            gap: 2rem;
+        }
+
+        .hero-title {
+            font-size: clamp(2rem, 6vw, 3.5rem);
+            font-weight: 700;
+            line-height: 1.2;
+        }
+
+        .hero-title-gradient {
+            display: block;
+            background: linear-gradient(135deg, #4dd0e1 0%, #0ea5e9 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .hero-description {
+            font-size: 1.25rem;
+            color: #d1d5db;
+            line-height: 1.6;
+        }
+
+        .button-group {
+            display: flex;
+            flex-direction: column;
+            gap: 1rem;
+            margin-top: 1rem;
+        }
+
+        @media (min-width: 640px) {
+            .button-group {
+                flex-direction: row;
+            }
+        }
+
+        .btn {
+            padding: 0.875rem 1.5rem;
+            font-size: 1rem;
+            border-radius: 0.5rem;
+            border: none;
+            cursor: pointer;
+            font-weight: 600;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            transition: all 0.3s ease;
+            font-family: var(--font-body);
+            text-decoration: none;
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, #0d9488 0%, #0ea5e9 100%);
+            color: #fff;
+        }
+
+        .btn-primary:hover {
+            background: linear-gradient(135deg, #0a7f72 0%, #0b8bc9 100%);
+            transform: translateY(-2px);
+            box-shadow: 0 10px 25px rgba(13, 148, 136, 0.3);
+        }
+
+        .btn-secondary {
+            background: transparent;
+            color: #fff;
+            border: 2px solid rgba(255, 255, 255, 0.3);
+        }
+
+        .btn-secondary:hover {
+            background: rgba(255, 255, 255, 0.1);
+            border-color: rgba(255, 255, 255, 0.5);
+        }
+
+        /* Features Section */
+        .features-section {
+            position: relative;
+            padding: 5rem 1rem;
+            background: linear-gradient(to bottom, transparent, rgba(0, 0, 0, 0.4));
+        }
+
+        .features-container {
+            max-width: 72rem;
+            margin: 0 auto;
+        }
+
+        .features-title {
+            font-size: clamp(2rem, 5vw, 3rem);
+            font-weight: 700;
+            color: #fff;
+            text-align: center;
+            margin-bottom: 1rem;
+        }
+
+        .features-title-gradient {
+            display: block;
+            background: linear-gradient(135deg, #4dd0e1 0%, #86efac 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 2rem;
+            margin-top: 4rem;
+        }
+
+        .feature-card {
+            padding: 2rem;
+            border-radius: 0.75rem;
+            background: rgba(255, 255, 255, 0.05);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            transition: all 0.3s ease;
+        }
+
+        .feature-card:hover {
+            border-color: rgba(13, 148, 136, 0.5);
+            background: rgba(255, 255, 255, 0.1);
+            transform: translateY(-5px);
+        }
+
+        .feature-icon {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+            display: inline-block;
+            transition: transform 0.3s ease;
+        }
+
+        .feature-card:hover .feature-icon {
+            transform: scale(1.1);
+        }
+
+        .feature-title {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: #fff;
+            margin-bottom: 0.75rem;
+        }
+
+        .feature-description {
+            color: #d1d5db;
+            line-height: 1.6;
+        }
+
+        /* Footer CTA */
+        .footer-cta {
+            position: relative;
+            padding: 4rem 1rem;
+            text-align: center;
+        }
+
+        .footer-cta-container {
+            max-width: 32rem;
+            margin: 0 auto;
+            display: flex;
+            flex-direction: column;
+            gap: 1.5rem;
+        }
+
+        .footer-title {
+            font-size: clamp(1.5rem, 4vw, 2.25rem);
+            font-weight: 700;
+            color: #fff;
+        }
+
+        .footer-description {
+            font-size: 1.125rem;
+            color: #d1d5db;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .hero-section {
+                padding: 3rem 1rem;
+            }
+
+            .features-section {
+                padding: 3rem 1rem;
+            }
+
+            .footer-cta {
+                padding: 3rem 1rem;
+            }
+
+            .values-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+
+        /* Delay animations */
+        .delay-1 { animation-delay: 0.3s; }
+        .delay-2 { animation-delay: 0.6s; }
+        .delay-3 { animation-delay: 0.9s; }
+        .delay-4 { animation-delay: 1.2s; }
+        .delay-5 { animation-delay: 1.5s; }
+        .delay-6 { animation-delay: 1.8s; }
+    </style>
+</head>
+<body>
+    <!-- Audio Element -->
+    <audio id="intro-audio" style="display: none;"></audio>
+
+    <!-- Netflix-Style Intro -->
+    <div id="intro-container" class="intro-container">
+        <div class="intro-background">
+            <img src="https://private-us-east-1.manuscdn.com/sessionFile/Dc2xfVC49IpXAjOwr44O48/sandbox/Sln4ljNbHRuKuz273cbJ49-img-3_1771959148000_na1fn_cGV0Y3VpZGFkby1wYXR0ZXJu.png?x-oss-process=image/resize,w_1920,h_1920/format,webp/quality,q_80" alt="Pattern">
+        </div>
+
+        <div class="intro-content">
+            <!-- Logo -->
+            <div class="logo-container animate-scale-in delay-1">
+                <div class="logo-glow"></div>
+                <img src="https://private-us-east-1.manuscdn.com/sessionFile/Dc2xfVC49IpXAjOwr44O48/sandbox/Sln4ljNbHRuKuz273cbJ49-img-1_1771959138000_na1fn_cGV0Y3VpZGFkby1sb2dv.png?x-oss-process=image/resize,w_1920,h_1920/format,webp/quality,q_80" alt="Petcuidado & Vida Logo" class="logo-image">
+            </div>
+
+            <!-- Brand Name -->
+            <div style="text-align: center; display: flex; flex-direction: column; gap: 1rem;">
+                <h1 class="intro-title animate-fade-in-up delay-2">Petcuidado</h1>
+                <h2 class="intro-subtitle animate-fade-in-up delay-3">& Vida</h2>
+            </div>
+
+            <!-- Tagline -->
+            <p class="intro-tagline animate-fade-in-up delay-4">
+                Proteção. Confiança. Segurança. Cuidado Estruturado.
+            </p>
+
+            <!-- Values Grid -->
+            <div class="values-grid animate-fade-in-up delay-5">
+                <div class="value-card">
+                    <span class="value-icon">🛡️</span>
+                    <span class="value-label">Proteção</span>
+                </div>
+                <div class="value-card">
+                    <span class="value-icon">💙</span>
+                    <span class="value-label">Confiança</span>
+                </div>
+                <div class="value-card">
+                    <span class="value-icon">🔒</span>
+                    <span class="value-label">Segurança</span>
+                </div>
+                <div class="value-card">
+                    <span class="value-icon">✨</span>
+                    <span class="value-label">Bem-estar</span>
+                </div>
+            </div>
+
+            <!-- Skip Button -->
+            <button class="skip-button animate-fade-in-up delay-6" onclick="skipIntro()">
+                Pular Introdução
+            </button>
+        </div>
+    </div>
+
+    <!-- Main Content -->
+    <div class="main-content">
+        <!-- Hero Section -->
+        <section class="hero-section">
+            <div class="hero-background">
+                <img src="https://private-us-east-1.manuscdn.com/sessionFile/Dc2xfVC49IpXAjOwr44O48/sandbox/Sln4ljNbHRuKuz273cbJ49-img-2_1771959148000_na1fn_cGV0Y3VpZGFkby1oZXJvLWJhbm5lcg.png?x-oss-process=image/resize,w_1920,h_1920/format,webp/quality,q_80" alt="Hero Banner">
+            </div>
+            <div class="hero-overlay"></div>
+
+            <div class="hero-content">
+                <div class="animate-slide-in-left">
+                    <h1 class="hero-title">
+                        Bem-vindo ao
+                        <span class="hero-title-gradient">Petcuidado & Vida</span>
+                    </h1>
+                    <p class="hero-description">
+                        Oferecemos cuidado personalizado que promove saúde, segurança e longevidade aos seus pets. Proteção estruturada com confiança profissional.
+                    </p>
+                </div>
+
+                <div class="button-group animate-slide-in-right" style="animation-delay: 0.3s;">
+                    <button class="btn btn-primary">
+                        Comece Agora
+                        <span>→</span>
+                    </button>
+                    <button class="btn btn-secondary">
+                        Saiba Mais
+                    </button>
+                </div>
+            </div>
+        </section>
+
+        <!-- Features Section -->
+        <section class="features-section">
+            <div class="features-container">
+                <h2 class="features-title">
+                    Por que escolher
+                    <span class="features-title-gradient">Petcuidado & Vida?</span>
+                </h2>
+
+                <div class="features-grid">
+                    <div class="feature-card animate-fade-in-up" style="animation-delay: 0s;">
+                        <div class="feature-icon">🛡️</div>
+                        <h3 class="feature-title">Proteção Completa</h3>
+                        <p class="feature-description">
+                            Cuidado estruturado e profissional para garantir a segurança do seu pet.
+                        </p>
+                    </div>
+
+                    <div class="feature-card animate-fade-in-up" style="animation-delay: 0.2s;">
+                        <div class="feature-icon">💚</div>
+                        <h3 class="feature-title">Bem-estar Duradouro</h3>
+                        <p class="feature-description">
+                            Promovemos saúde e longevidade através de cuidados personalizados.
+                        </p>
+                    </div>
+
+                    <div class="feature-card animate-fade-in-up" style="animation-delay: 0.4s;">
+                        <div class="feature-icon">✨</div>
+                        <h3 class="feature-title">Confiança Profissional</h3>
+                        <p class="feature-description">
+                            Equipe especializada dedicada ao melhor cuidado para seus pets.
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Footer CTA -->
+        <section class="footer-cta">
+            <div class="footer-cta-container">
+                <h2 class="footer-title">Seu pet merece o melhor</h2>
+                <p class="footer-description">
+                    Junte-se a milhares de tutores que confiam em nós para cuidar de seus companheiros.
+                </p>
+                <button class="btn btn-primary">
+                    Começar Jornada
+                    <span>→</span>
+                </button>
+            </div>
+        </section>
+    </div>
+
+    <script>
+        // Initialize audio
+        const audioElement = document.getElementById('intro-audio');
+        const introContainer = document.getElementById('intro-container');
+
+        // Try to play audio on load
+        window.addEventListener('load', () => {
+            audioElement.src = 'https://private-us-east-1.manuscdn.com/sessionFile/Dc2xfVC49IpXAjOwr44O48/sandbox/Sln4ljNbHRuKuz273cbJ49-petcuidado-intro-music.wav';
+            audioElement.play().catch(() => {
+                console.log('Audio autoplay prevented by browser');
+            });
+        });
+
+        // Auto-hide intro after 8 seconds
+        setTimeout(() => {
+            skipIntro();
+        }, 8000);
+
+        // Skip intro function
+        function skipIntro() {
+            introContainer.classList.add('hidden');
+        }
+
+        // Allow clicking on intro to skip
+        introContainer.addEventListener('click', (e) => {
+            if (e.target === introContainer) {
+                skipIntro();
+            }
+        });
+    </script>
+ <div class="chatbot-widget" id="chatbot-widget">
+        <button id="chatbot-toggle" class="chatbot-toggle" aria-label="Abrir chat">
+           <img src="Whisk_ac2e96dc83c48c486ad4a5e1f008c1c7dr.jpeg">
+        </button>
+
+        <div class="chatbot-window" id="chatbot-window">
+            <header class="chatbot-header">
+                <div class="chatbot-header-info">
+                    <div class="chatbot-avatar">🐾</div>
+                    <div>
+                        <div class="chatbot-title">PetCuidado & Vida</div>
+                        <div class="chatbot-subtitle">Assistente</div>
+                    </div>
+                </div>
+                <button class="chatbot-close" id="chatbot-close" aria-label="fechar-chat">✕</button>
+            </header>
+
+            <div class="chatbot-messages" id="chatbot-messages"></div>
+            
+            <form class="chatbot-form" id="chatbot-form">
+                <input type="text" id="chatbot-input" class="chatbot-input" 
+                       placeholder="Digite uma pergunta" autocomplete="off" required>
+                <button type="submit" class="chatbot-sen-btn">➤</button>
+            </form>
+        </div>
+    </div>
+
+    <div vw class="enabled">
+        <div vw-access-button class="active"></div>  
+        <div vw-plugin-wrapper>
+            <div class="vw-plugin-top-wrapper"></div>
+        </div>
+    </div>
+    <script src="script.js"></script>
+
+
+
+</body>
+</html>
